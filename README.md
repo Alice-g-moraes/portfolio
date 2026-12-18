@@ -1,41 +1,39 @@
-# Portfólio | Engenharia, Dados e Machine Learning
+# Alice Gomes de Moraes
 
-Hey! Este repositório reúne meus projetos acadêmicos e práticos que conectam **Engenharia**, **Ciência de Dados** e **Machine Learning**.
+**Portfólio pessoal · Engenharia, dados e aprendizado de máquina**
 
-## Sobre mim
+Estudante de Ciência e Tecnologia na UNIFESP, interessada em ciência de dados, machine learning e aplicações industriais.
 
-- 🎓 Ciência e Tecnologia — UNIFESP
-- 📊 Interesse em Ciência de Dados, Machine Learning e aplicações industriais
-- 🏭 Experiência acadêmica com análise de dados e manutenção preditiva no contexto de Indústria 4.0
-- 📈 Formação Lean Six Sigma Green Belt
+## Portfólio
 
-## Projetos
+Abra [index.html](index.html) para ver a página inicial. O site é feito com HTML e CSS, sem frameworks ou etapa de compilação.
 
-### 1. ThermoML — Machine Learning aplicado à Termodinâmica
+## Projeto em destaque
 
-**Status:** Em desenvolvimento
+### ThermoML — Machine Learning aplicado à Termodinâmica
 
-Aplicação interativa para explorar a estabilidade local de soluções binárias regulares. O projeto combina um modelo termodinâmico com um classificador de Machine Learning, permitindo comparar a classificação física calculada com as previsões do modelo.
+Aplicação didática para explorar a estabilidade local de uma solução binária regular. Compara a classe calculada pela equação termodinâmica com a previsão de uma árvore de decisão.
 
-**Tecnologias previstas:** Python, Pandas, NumPy, Scikit-learn, Streamlit e Matplotlib.
+- [Ver o projeto ThermoML](ThermoML/README.md)
+- [Abrir o código da aplicação](ThermoML/app.py)
+- [Notebook acadêmico comentado](ThermoML/ThermoML_explicado.ipynb)
 
-> O objetivo é demonstrar como técnicas de Machine Learning podem aproximar e explorar critérios físicos conhecidos, com atenção à interpretabilidade e às limitações do modelo.
+## Executar o ThermoML
 
-*O código, as análises e as instruções de execução serão adicionados conforme o desenvolvimento do projeto.*
+No terminal, entre na pasta `ThermoML`, crie e ative um ambiente virtual e instale as dependências:
 
-## Tecnologias e ferramentas
+```bash
+python -m venv .venv
+pip install -r requirements.txt
+streamlit run app.py
+```
 
-- **Linguagens:** Python
-- **Dados e análise:** Pandas, NumPy, Matplotlib
-- **Machine Learning:** Scikit-learn
-- **Desenvolvimento:** Git, GitHub, Streamlit
+A aplicação abre no navegador. Escolha o grupo do trabalho para gerar dados dentro das faixas correspondentes.
 
-*Esta lista será atualizada à medida que novos projetos forem desenvolvidos.*
+## Publicar a página com GitHub Pages
+
+Em **Settings → Pages**, escolha **Deploy from a branch**, selecione `main` e a pasta `/ (root)`. O GitHub publicará `index.html` como a página inicial do portfólio.
 
 ## Contato
 
-- GitHub: [@Alice-g-moraes](https://github.com/Alice-g-moraes)
-
----
-
-*Portfólio em construção.*
+- [GitHub: Alice-g-moraes](https://github.com/Alice-g-moraes)
