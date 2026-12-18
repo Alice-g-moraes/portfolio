@@ -1,12 +1,10 @@
 # Portfólio | Engenharia, Dados e Machine Learning
 
-Olá! Este repositório reúne meus projetos acadêmicos e práticos que conectam **Engenharia**, **Ciência de Dados** e **Machine Learning**.
-
-Sou estudante de Engenharia de Materiais na Universidade Federal de São Paulo (UNIFESP) e tenho interesse em aplicar ferramentas computacionais à análise de problemas de engenharia, modelagem e tomada de decisão baseada em dados.
+Hey! Este repositório reúne meus projetos acadêmicos e práticos que conectam **Engenharia**, **Ciência de Dados** e **Machine Learning**.
 
 ## Sobre mim
 
-- 🎓 Engenharia de Materiais — UNIFESP
+- 🎓 Ciência e Tecnologia — UNIFESP
 - 📊 Interesse em Ciência de Dados, Machine Learning e aplicações industriais
 - 🏭 Experiência acadêmica com análise de dados e manutenção preditiva no contexto de Indústria 4.0
 - 📈 Formação Lean Six Sigma Green Belt
