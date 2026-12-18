@@ -7,7 +7,7 @@ FEATURES = ["Omega (J/mol)", "T (K)", "xB"]
 TARGET = "estabilidade"
 
 def train_model(data, random_state: int = 42):
-    """Train a reproducible decision tree and return model, test data and metrics."""
+    """Treina árvore reproduzível e devolve modelo, previsões de teste e métricas."""
     x_train, x_test, y_train, y_test = train_test_split(
         data[FEATURES], data[TARGET], test_size=0.20,
         random_state=random_state, stratify=data[TARGET]
@@ -21,8 +21,13 @@ def train_model(data, random_state: int = 42):
         "confusion_matrix": confusion_matrix(y_test, predictions, labels=model.classes_),
         "classes": list(model.classes_),
     }
-    results = x_test.copy()
-    results["Classe real"] = y_test
-    results["Previsão ML"] = predictions
-    results["Acertou?"] = results["Classe real"] == results["Previsão ML"]
+    # Preserva grupo e D para que a planilha permita conferir cada previsão.
+    results = data.loc[x_test.index, ["grupo", "D (J/mol)"]].copy()
+    results[FEATURES] = x_test
+    results["Classe de referência"] = y_test
+    results["Previsão do modelo"] = predictions
+    results["Acertou?"] = results["Classe de referência"] == results["Previsão do modelo"]
+    results = results[
+        ["grupo", *FEATURES, "D (J/mol)", "Classe de referência", "Previsão do modelo", "Acertou?"]
+    ]
     return model, results.reset_index(drop=True), metrics
