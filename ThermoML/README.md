@@ -1,66 +1,61 @@
 # ThermoML
 
-**Machine Learning aplicado à termodinâmica de soluções**
+**Aprendizado de máquina aplicado à termodinâmica de soluções**
 
-Aplicação interativa para estudar a estabilidade local de uma solução binária regular. O projeto compara o critério termodinâmico calculado diretamente com a previsão de uma árvore de decisão.
+Aplicação didática para explorar a estabilidade local de uma solução binária regular. A classificação física vem da equação termodinâmica; a árvore de decisão aprende a aproximar essa classificação.
 
-## Pergunta do projeto
+## O que a aplicação faz
 
-É possível treinar um classificador simples para aproximar a classificação de estabilidade local de uma solução binária, a partir de Ω, T e xB?
+1. Permite selecionar o grupo do trabalho e usa somente as faixas atribuídas a ele.
+2. Gera 1.000 combinações reproduzíveis de Ω, T e xB.
+3. Calcula D e define os rótulos pelo sinal do resultado.
+4. Separa os dados em treino e teste (80/20), treina uma árvore de decisão e apresenta métricas.
+5. Permite baixar os dados em CSV e as previsões, métricas e matriz de confusão em Excel.
 
-> O rótulo de referência é calculado pela equação termodinâmica. Portanto, o modelo de Machine Learning aprende a aproximar um critério conhecido; ele não substitui a física nem descobre uma nova lei.
-
-## Modelo físico
+## Modelo físico e faixas
 
 D = ∂²Gm/∂xB² = -2Ω + RT(1/xB + 1/(1-xB))
 
+R = 8,314 J·mol⁻¹·K⁻¹. Ω está em J/mol, T em K e 0 < xB < 1.
+
 - D > 0: estável localmente.
 - D < 0: instável localmente.
-- D = 0: limite espinodal.
-
-Temperatura espinodal: Tesp = 2ΩxB(1-xB)/R, com R = 8,314 J mol⁻¹ K⁻¹.
-
-## Faixas de parâmetros
+- D = 0: limite espinodal, não usado como classe binária.
 
 | Grupo | Ω (J/mol) | T (K) | xB |
 |---|---:|---:|---:|
 | 1 | 6.000–9.000 | 300–600 | 0,02–0,50 |
 | 2 | 9.000–12.000 | 600–900 | 0,50–0,98 |
 
-Por padrão, são gerados 500 registros por grupo (1.000 no total), com semente fixa para reprodutibilidade.
+Valores com |D| < 1 J/mol são sinalizados para conferência. A classificação continua sendo feita pelo sinal de D, como pede o critério.
 
 ## Como executar
 
 Requer Python 3.10 ou superior. No terminal, dentro desta pasta:
 
+    python -m venv .venv
+
+Ative o ambiente virtual e instale as dependências:
+
     pip install -r requirements.txt
     streamlit run app.py
 
+A aplicação abre no navegador. Selecione o grupo na barra lateral.
+
 ## Estrutura
 
-- app.py: interface Streamlit.
+- app.py: interface, simulador, visualizações e downloads.
 - src/thermodynamics.py: equações e classificação física.
 - src/dataset.py: geração reproduzível dos dados.
-- src/model.py: treinamento e avaliação da árvore de decisão.
-- tests/: testes automatizados dos cálculos.
+- src/model.py: treinamento e avaliação da árvore.
+- ThermoML_explicado.ipynb: roteiro acadêmico comentado.
 
-## Avaliação
+## Entregas e limitações
 
-O conjunto é dividido em treino e teste (80/20), com estratificação e semente fixa. A aplicação exibe acurácia, métricas por classe, matriz de confusão, importância das variáveis e previsões individuais.
+O notebook apresenta geração de dados, conferência manual de um cálculo, treinamento e avaliação. A aplicação exporta previsões de teste com grupo, entradas, D, classe de referência, previsão e acerto; o Excel também contém métricas e matriz de confusão.
 
-## Testes
-
-Na pasta do projeto, execute:
-
-    pytest
-
-## Limitações
-
-- Os dados são sintéticos e limitados às faixas de parâmetros do trabalho.
-- O desempenho depende da amostragem e da complexidade da árvore.
-- A classificação física é determinística; o ML é usado para estudo, comparação e interpretabilidade.
-- Este protótipo não deve ser usado para decisões sobre materiais reais sem validação experimental e revisão do modelo físico.
+Os dados são sintéticos e restritos às faixas do trabalho. Se os dados de um grupo contiverem apenas uma classe, a aplicação informa que a acurácia não avalia a capacidade de distinguir as duas classes. O modelo é didático e não substitui a equação física.
 
 ## Tecnologias
 
-Python · NumPy · Pandas · Scikit-learn · Streamlit · Matplotlib · Pytest
+Python · NumPy · Pandas · Scikit-learn · Streamlit · Matplotlib · OpenPyXL
